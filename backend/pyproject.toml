@@ -1,0 +1,48 @@
+[project]
+name = "accesspass"
+version = "0.1.0"
+description = "Plataforma de assinaturas com webhooks idempotentes (Stripe-compatible)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.0",
+    "pydantic==2.10.1",
+    "pydantic-settings==2.4.0",
+    "sqlalchemy==2.0.36",
+    "psycopg[binary]==3.2.2",
+    "alembic==1.13.2",
+    "python-dotenv==1.0.1",
+    "structlog==24.4.0",
+    "prometheus-client==0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+    "httpx==0.27.2",
+    "ruff==0.8.5",
+    "pyright==1.1.376",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "PLC", "PD"]
+ignore = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pyright]
+include = ["app"]
+strict = true
